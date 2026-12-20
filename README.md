@@ -14,28 +14,55 @@ experimental hardening patches (not confirmed CVE fixes).
 > The only complete fix is a supported branch: **8.2.37+ / 8.3.38+ / 8.4.29+ / 8.5.14+ / 8.6.1+**.
 > Apply only after testing; the authors accept no liability.
 
-## Patches
+## Combined patches (all fixed CVEs)
 
-| File | Version | Target | SHA-256 |
+Apply one file to a vanilla `php-<version>.tar.gz` tarball with `patch -p1 -F0`:
+
+| File | Version | Target / included fixes | SHA-256 |
 |---|---|---|---|
-| `php-5.0.5-hardening.patch` | 5.0.5 | vanilla tarball (experimental hardening; no confirmed php2shell vector) | `8be1eb1b6591d479ddf47e465d6b3e800e6807521b06be2bad921291c54c3b2f` |
-| `php-5.1.6-hardening.patch` | 5.1.6 | vanilla tarball (experimental hardening; no confirmed php2shell vector) | `bf2c2c828909124a53630b87ed6d685ea59786d4e33c4e5bf113abf0ed5aacc9` |
-| `php-5.2.17-CVE-2026-109618-109619.patch` | 5.2.17 | mod_php (Apache DSO), vanilla tarball; no upload_progress in 5.2 | `1294094deffa8bd046b1a1ff0d783df1149152f61afb41ad6216eb2feb944dde` |
-| `php-5.3.3-CVE-2026-109618-109619.patch` | 5.3.3 | vanilla tarball (minimal; no upload_progress in 5.3) | `7f3216cd6d306cf44795588a278795fbaffbce72051515472898ba4f9377018f` |
-| `php-5.3.3-50.el6_10-CVE-2026-109618-109619.patch` | 5.3.3-50.el6_10 | CentOS/OL 6.10 distro tree (minimal; after the 114 patches from the spec) | `ac0f8bf2da36b811c1c2d57d1faab923e24094557ef9e4eb9ef09e8df108df39` |
-| `php-5.4.16-CVE-2026-109618-109619.patch` | 5.4.16 | vanilla tarball (minimal; upload_progress disabled) | `3744e693b203b1618940f01a90515ad0b5a5096041d3d1048abaf5fd51e0b088` |
-| `php-5.4.45-CVE-2026-109618-109619.patch` | 5.4.45 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `1e446a1562fd7040223e9551dba7f81aeff6eb8caa138fe98254128acd786c8c` |
-| `php-5.5.34-CVE-2026-109618-109619.patch` | 5.5.34 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `8084e5514995bea5d635cc6637159168478d020403e685a1cd5b2af780a1e547` |
-| `php-5.6.40-CVE-2026-109618-109619.patch` | 5.6.40 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `35c8fb03fb6503d0182fa9964dad6c701a7797cb654593fcf7bd5183e8cee1ba` |
-| `php-7.0.5-CVE-2026-109618-109619.patch` | 7.0.5 | vanilla tarball (proactive port of the 7.0.33 enhanced backport) | `1c843a221574d3c76dabd803b063314eb9ae6c2724fa93de8e45ec07f21f262c` |
-| `php-7.0.33-CVE-2026-109618-109619.patch` | 7.0.33 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `28ce9a75054c86a1425cbfb81897d671c2ae85f8635c62ae0ece506dea2015fa` |
-| `php-7.1.33-CVE-2026-109618-109619.patch` | 7.1.33 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `2cd4d089bcf51d28bf180ac8f916d73fecf79dd07010563ba35b30fc31b8faae` |
-| `php-7.2.34-CVE-2026-109618-109619.patch` | 7.2.34 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `cd2e30e705e9b0fdd9c6e51b8e7791985482050d78b9e8eb70c8e66dfb4bce2e` |
-| `php-7.3.33-CVE-2026-109618-109619.patch` | 7.3.33 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `1fb0116da44bab2c63803c53e6a3d6b183684153e5e3a45daece36121cf9c236` |
-| `php-7.4.33-CVE-2026-109618-109619.patch` | 7.4.33 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `fd0a3f874b15ab8e018fde34831a1116baa0523d35f66a73164d5c2dfb57e4ca` |
-| `php-8.0.30-CVE-2026-109618-109619.patch` | 8.0.30 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `4b70292bb7a4a8f23ced14e29f0e109fb8920da05ec39054ef2fec2db83d6325` |
-| `php-8.1.34-CVE-2026-109618-109619.patch` | 8.1.34 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `1bb15cc59aff2d3f8b2e7378443e5f0ec72357a5ca3b2b801c4881cbb7bfab08` |
-| `php-8.1.34-opcache.patch` | 8.1.34 | OPcache extension; apply alongside the 8.1.34 core patch | `6f17468feebebef94180833954cf2bfedeae7a54e160286762f9dd80c08beb8a` |
+| `php-5.2.17-all-CVEs.patch` | 5.2.17 | minimal for vanilla tarball; no upload_progress in 5.2 | `1294094deffa8bd046b1a1ff0d783df1149152f61afb41ad6216eb2feb944dde` |
+| `php-5.3.3-all-CVEs.patch` | 5.3.3 | minimal for vanilla tarball; no upload_progress in 5.3 | `7f3216cd6d306cf44795588a278795fbaffbce72051515472898ba4f9377018f` |
+| `php-5.3.3-50.el6_10-all-CVEs.patch` | 5.3.3-50.el6_10 | minimal for prepared CentOS/OL 6.10 distro tree (after the 114 spec patches) | `ac0f8bf2da36b811c1c2d57d1faab923e24094557ef9e4eb9ef09e8df108df39` |
+| `php-5.4.16-all-CVEs.patch` | 5.4.16 | minimal for vanilla tarball; upload_progress disabled | `3744e693b203b1618940f01a90515ad0b5a5096041d3d1048abaf5fd51e0b088` |
+| `php-5.4.45-all-CVEs.patch` | 5.4.45 | core enhanced-universal + all applicable December 2026 CVEs | `78887b8dd983159c179ddcd164bdd803d3d1bf45cf83d81b800384e36e2fdca3` |
+| `php-5.5.34-all-CVEs.patch` | 5.5.34 | core enhanced-universal + all applicable December 2026 CVEs | `29114c9729bc768c90b678ed8f97a13482103b0833ad655414790d5047d007fd` |
+| `php-5.6.40-all-CVEs.patch` | 5.6.40 | core enhanced-universal + all applicable December 2026 CVEs | `5696a02e6b480ef6e9a51c9794f4017319e289251298d2f03cb4bcc011017a36` |
+| `php-7.0.5-all-CVEs.patch` | 7.0.5 | proactive enhanced-universal port + all applicable December 2026 CVEs | `ec676e5d675deb40aa7ddf64306f970b92939f73d05d08fcd0789f2bfb6d17da` |
+| `php-7.0.33-all-CVEs.patch` | 7.0.33 | core enhanced-universal + all applicable December 2026 CVEs | `172ba266ed3e11d5856bd6b5aa2c741702396aafb698b16f0b308741e518588e` |
+| `php-7.1.33-all-CVEs.patch` | 7.1.33 | core enhanced-universal + all applicable December 2026 CVEs | `ac0baea44a7c8897a86982f8dadbd5fbe749532dc23eee8a16ac4dbb05e41761` |
+| `php-7.2.34-all-CVEs.patch` | 7.2.34 | core enhanced-universal + all applicable December 2026 CVEs | `507b777bb97dd441df978cf79bd239f3f0ca805babde7a8d80337be035f8717e` |
+| `php-7.3.33-all-CVEs.patch` | 7.3.33 | core enhanced-universal + all applicable December 2026 CVEs | `663013190a0dcb4c6e6ed833d47a427e250c6400ac9e0ab36b4187e210ccf780` |
+| `php-7.4.33-all-CVEs.patch` | 7.4.33 | core enhanced-universal + all applicable December 2026 CVEs | `c4bd77a0717da8f66fef5d01c9a8344127afd3681c7e5f449084c77e2bdae99a` |
+| `php-8.0.30-all-CVEs.patch` | 8.0.30 | core enhanced-universal + all applicable December 2026 CVEs | `5105d59a7caa3076f23ccf7c57226e600f492175c17a87280c3f99b7668f3925` |
+| `php-8.1.34-all-CVEs.patch` | 8.1.34 | core enhanced-universal + all applicable December 2026 CVEs + OPcache patches | `b070df46d248973658a1b1da18b57c71e33e164daf12df751cd6ce7f3953ac80` |
+
+These root bundles concatenate the core, OPcache (where applicable) and December
+2026 standalone patches in verified order for that version. For 5.2.17, 5.3.3,
+5.3.3-50.el6_10 and 5.4.16 the bundle is identical to the core patch because no
+additional December backports exist for those trees.
+
+## Patches by CVE
+
+Individual per-version patches are grouped by CVE/GHSA; `hardening/` holds the
+non-CVE experimental hardening patches. Checksums for every patch are in
+[SHA256SUMS](SHA256SUMS).
+
+| Directory | CVE / GHSA | Component / notes |
+|---|---|---|
+| `CVE-2026-109618-109619-115560/` | CVE-2026-109618, CVE-2026-109619, CVE-2026-115560 | core php2shell patches (enhanced-universal for 5.4.45–8.1.34, minimal for 5.2.17/5.3.3/5.4.16) plus `CVE-2026-109618-109619-115560/php-8.1.34-opcache.patch` |
+| `CVE-2026-126714/` | CVE-2026-126714 | `ext/session/mod_files.c`; 11 versions (5.4.45–8.1.34) |
+| `CVE-2026-129496/` | CVE-2026-129496 | `main/main.c`; 11 versions |
+| `CVE-2026-128064/` | CVE-2026-128064 | `ext/standard/*_fopen_wrapper.c`; 11 versions |
+| `CVE-2026-129289/` | CVE-2026-129289 | `main/SAPI.c`, FastCGI; 11 versions |
+| `CVE-2026-151070/` | CVE-2026-151070 | `ext/mysqlnd/mysqlnd_charset.c`; 9 versions (5.6.40–8.1.34; no gb18030 in 5.4/5.5) |
+| `CVE-2026-128988-150185/` | CVE-2026-128988, CVE-2026-150185 | `ext/standard/exec.c`; 11 versions |
+| `CVE-2026-151113-150630/` | CVE-2026-151113, CVE-2026-150630 | `sapi/apache2handler`; 11 versions |
+| `CVE-2026-150691/` | CVE-2026-150691 | `ext/opcache/jit`; 8.0.30 and 8.1.34 |
+| `GHSA-8mvj-9vcm-2r68/` | GHSA-8mvj-9vcm-2r68 | `ext/session/mod_files.c`; 11 versions |
+| `GHSA-588p-2r25-9crr/` | GHSA-588p-2r25-9crr | `ext/mysqlnd`; 11 versions |
+| `hardening/` | — | `hardening/php-5.0.5-hardening.patch`, `hardening/php-5.1.6-hardening.patch` (experimental hardening, not confirmed CVE fixes) |
+
+December 2026 per-file details and coverage notes: [PATCHES-2026-12.md](PATCHES-2026-12.md).
 
 Patches apply to the official `php-<version>.tar.gz` tarballs
 (museum.php.net / php.net) with `patch -p1`, no rejects, except
@@ -51,28 +78,10 @@ patch (one declaration hunk relocated to match the 7.1.33 tree).
 The 5.2/5.3/5.4.16 patches remain the minimal mitigations. 5.2/5.3 have no
 `session.upload_progress` feature to disable; 5.4.16 disables it (see below).
 
-### December 2026 standalone backports
-
-Per-version files for the November/December CVEs are listed with SHA-256 in
-[PATCHES-2026-12.md](PATCHES-2026-12.md). File name pattern:
-`php-<version>-<CVE-or-GHSA>.patch`.
-
-| CVE / GHSA | Component | Covered versions |
-|---|---|---|
-| `CVE-2026-126714` | `ext/session/mod_files.c` | all 11 versions |
-| `CVE-2026-129496` | `main/main.c` | all 11 versions |
-| `CVE-2026-128064` | `ext/standard/*_fopen_wrapper.c` | all 11 versions |
-| `CVE-2026-129289` | `main/SAPI.c`, FastCGI | all 11 versions |
-| `CVE-2026-151070` | `ext/mysqlnd/mysqlnd_charset.c` | 5.6.40–8.1.34 (no gb18030 in 5.4/5.5) |
-| `CVE-2026-128988` / `150185` | `ext/standard/exec.c` | all 11 versions |
-| `CVE-2026-151113` / `150630` | `sapi/apache2handler` | all 11 versions |
-| `CVE-2026-150691` | `ext/opcache/jit` | 8.0.30, 8.1.34 |
-| `GHSA-8mvj-9vcm-2r68` | `ext/session/mod_files.c` | all 11 versions |
-| `GHSA-588p-2r25-9crr` | `ext/mysqlnd` | all 11 versions |
-
-"All 11 versions" means 5.4.45, 5.5.34, 5.6.40, 7.0.5, 7.0.33, 7.1.33, 7.2.34,
-7.3.33, 7.4.33, 8.0.30 and 8.1.34. These standalone patches apply to the vanilla
-tarballs and on top of the matching core patch with `patch -p1 -F0`.
+The combined root bundles include the core patch plus all applicable December
+patches (and OPcache patches for 8.1.34) in verified order; they are intended for
+fresh vanilla tarballs. If you need only one CVE or a different ordering, use the
+per-CVE files under the directory table above.
 
 ## Compatibility and verification notes
 
@@ -89,7 +98,7 @@ tarballs and on top of the matching core patch with `patch -p1 -F0`.
   (and `CVE-2026-129289` to 7.0.5). `CVE-2026-150691` for 8.0/8.1 leaves
   upstream's `zend_jit_fence_release()` empty where no atomic primitives are
   configured. See `PATCHES-2026-12.md` for coverage and verification details.
-- **8.1.34 OPcache:** `php-8.1.34-opcache.patch` is extracted from PHP's official
+- **8.1.34 OPcache:** `CVE-2026-109618-109619-115560/php-8.1.34-opcache.patch` is extracted from PHP's official
   `PHP-8.1-CVE-2026-109618-109619` branch, commit `1d7dec17` (four files under
   `ext/opcache`). Apply it
   together with the 8.1.34 core patch. The official 7.4/8.0 CVE branches contain no
@@ -98,7 +107,7 @@ tarballs and on top of the matching core patch with `patch -p1 -F0`.
 - **PHP 5.0.5 and 5.1.6 are not CVE fixes.** These branches predate
   `session.upload_progress` (5.4) and the raw-key `zend_hash_str_add/update`
   optimization associated with CVE-2026-109618 (7.3+). They are not in the published
-  affected lists. `php-5.0.5-hardening.patch` and `php-5.1.6-hardening.patch` are
+  affected lists. `hardening/php-5.0.5-hardening.patch` and `hardening/php-5.1.6-hardening.patch` are
   defense-in-depth only: OOM `_exit(1)`, request-state resets, multipart limits and
   temp-upload cleanup.
 - **5.4.16 stays minimal:** the current Anton enhanced 5.4 patch targets 5.4.45 and
@@ -173,7 +182,7 @@ Testing methodology and per-branch results: [TESTING.md](TESTING.md).
 ```sh
 tar xzf php-5.6.40.tar.gz
 cd php-5.6.40
-patch -p1 < ../php-5.6.40-CVE-2026-109618-109619.patch
+patch -p1 < ../php-5.6.40-all-CVEs.patch
 ./configure ...   # keep --enable-session, --enable-filter, --enable-libxml
 make -j"$(nproc)"
 ```

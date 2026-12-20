@@ -1,5 +1,26 @@
 # Changelog
 
+## 2026-12-20 — organize patches by CVE and add all-CVE root bundles
+
+- Moved individual per-version patches into CVE/GHSA directories:
+  `CVE-2026-109618-109619-115560/` (core patches + 8.1 OPcache patch),
+  `CVE-2026-126714/`, `CVE-2026-129496/`, `CVE-2026-128064/`,
+  `CVE-2026-129289/`, `CVE-2026-151070/`, `CVE-2026-128988-150185/`,
+  `CVE-2026-151113-150630/`, `CVE-2026-150691/`, `GHSA-8mvj-9vcm-2r68/`,
+  `GHSA-588p-2r25-9crr/`. The non-CVE `php-5.0.5-hardening.patch` and
+  `php-5.1.6-hardening.patch` moved to `hardening/`.
+- Added root combined patches `php-<version>-all-CVEs.patch` for 15 versions:
+  5.2.17, 5.3.3, 5.3.3-50.el6_10, 5.4.16, 5.4.45, 5.5.34, 5.6.40, 7.0.5,
+  7.0.33, 7.1.33, 7.2.34, 7.3.33, 7.4.33, 8.0.30 and 8.1.34. Each bundle
+  concatenates the core patch and all applicable December 2026 patches (for
+  8.1.34 also `php-8.1.34-opcache.patch`) in verified order.
+- Verified the 11 combined bundles for 5.4.45–8.1.34 by applying them to clean
+  vanilla tarballs with `patch -p1 -F0` (zero fuzz); the four legacy bundles are
+  byte-identical copies of the verified core patches.
+- Added `SHA256SUMS` covering all 132 patch files; updated `README.md`,
+  `PATCHES-2026-12.md`, `README-CVE-2026-109618-109619.md` and `TESTING.md` for
+  the new paths.
+
 ## 2026-12-20 — port remaining December 2026 Anton backports
 
 - Added the remaining 98 per-version patch files (99-file set total, including the

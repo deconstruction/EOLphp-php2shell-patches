@@ -123,13 +123,18 @@ The 99 per-version files listed in [PATCHES-2026-12.md](PATCHES-2026-12.md) (10
 CVE/GHSA groups) were verified with `patch -p1 --forward --batch -F0`:
 
 - individually against each version's clean vanilla tarball: 99/99 zero fuzz;
-- individually on top of `php-<version>-CVE-2026-109618-109619.patch`: 99/99 zero fuzz;
+- individually on top of `CVE-2026-109618-109619-115560/php-<version>-CVE-2026-109618-109619.patch`: 99/99 zero fuzz;
 - as a full stack per version (core patch, then all applicable December patches;
-  for 8.1.34 `php-8.1.34-opcache.patch` before `CVE-2026-150691`): 11/11 versions,
+  for 8.1.34 `CVE-2026-109618-109619-115560/php-8.1.34-opcache.patch` before `CVE-2026-150691/php-8.1.34-CVE-2026-150691.patch`): 11/11 versions,
   zero fuzz.
 
 Runtime builds were not run for every ported branch in this sync; the 5.4.45
 mod_php build (CVE-2026-151113/150630) is recorded in the table above.
+
+The combined root bundles for 5.4.45–8.1.34 (`php-<version>-all-CVEs.patch`)
+were also applied to clean vanilla tarballs with `patch -p1 -F0`: 11/11 versions,
+zero fuzz. The four legacy bundles (5.2.17, 5.3.3, 5.3.3-50.el6_10, 5.4.16) are
+byte-identical to the verified core patches.
 
 ## 6. What is **not** covered by these tests
 
