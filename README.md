@@ -2,7 +2,8 @@
 
 Unofficial mitigation patches for **CVE-2026-109618 / CVE-2026-109619 / CVE-2026-115560**
 ("php2shell" / session-serializer chains) covering selected end-of-life PHP branches: 5.2, 5.3, 5.4, 5.5, 5.6, 7.0,
-7.1–7.4 and 8.0–8.1. PHP 5.0.5 and 5.1.6 have separate
+7.1–7.4 and 8.0–8.1, plus a **CVE-2026-151113 / CVE-2026-150630** patch for PHP 5.4.45
+Apache mod_php. PHP 5.0.5 and 5.1.6 have separate
 experimental hardening patches (not confirmed CVE fixes).
 
 > ⚠️ This is **not** a vendor fix and **not** a replacement for upgrading. PHP 5.2–7.0
@@ -23,6 +24,7 @@ experimental hardening patches (not confirmed CVE fixes).
 | `php-5.3.3-50.el6_10-CVE-2026-109618-109619.patch` | 5.3.3-50.el6_10 | CentOS/OL 6.10 distro tree (minimal; after the 114 patches from the spec) | `ac0f8bf2da36b811c1c2d57d1faab923e24094557ef9e4eb9ef09e8df108df39` |
 | `php-5.4.16-CVE-2026-109618-109619.patch` | 5.4.16 | vanilla tarball (minimal; upload_progress disabled) | `3744e693b203b1618940f01a90515ad0b5a5096041d3d1048abaf5fd51e0b088` |
 | `php-5.4.45-CVE-2026-109618-109619.patch` | 5.4.45 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `1e446a1562fd7040223e9551dba7f81aeff6eb8caa138fe98254128acd786c8c` |
+| `php-5.4.45-CVE-2026-151113-150630.patch` | 5.4.45 | Apache mod_php (`sapi/apache2handler`), vanilla tarball; standalone patch | `df9aaaf36090ae9b1be8aee82bf7c9f1fe89e5ea0b06e632e18c9de718920756` |
 | `php-5.5.34-CVE-2026-109618-109619.patch` | 5.5.34 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `8084e5514995bea5d635cc6637159168478d020403e685a1cd5b2af780a1e547` |
 | `php-5.6.40-CVE-2026-109618-109619.patch` | 5.6.40 | vanilla tarball (enhanced universal backport, 8.2.35 parity) | `35c8fb03fb6503d0182fa9964dad6c701a7797cb654593fcf7bd5183e8cee1ba` |
 | `php-7.0.5-CVE-2026-109618-109619.patch` | 7.0.5 | vanilla tarball (proactive port of the 7.0.33 enhanced backport) | `1c843a221574d3c76dabd803b063314eb9ae6c2724fa93de8e45ec07f21f262c` |
@@ -51,6 +53,17 @@ The 5.2/5.3/5.4.16 patches remain the minimal mitigations. 5.2/5.3 have no
 
 ## Compatibility and verification notes
 
+- **5.4.45 mod_php (CVE-2026-151113 / CVE-2026-150630):**
+  `php-5.4.45-CVE-2026-151113-150630.patch` is adapted from Anton-Barinov's
+  `cve-2026-151113-150630-php54-55.patch`. The original called
+  `zend_vm_stack_top()` before `EG(argument_stack)` was initialized on the first
+  request, and read a dangling stack pointer after `shutdown_executor()` freed it.
+  This version reads `vm_stack_top` only when `parent_req` is set (an active
+  include/subrequest) and guards the bailout catch. It applies to vanilla 5.4.45
+  with `patch -p1 -F0`, is independent of the core 5.4.45 patch, and was built as
+  an Apache 2.4.6 mod_php DSO. Verified on a spare Apache instance with 100 simple
+  and 40 mixed requests (include, exit, POST, redirect, fatal error, 404) and
+  smoke-tested on production; PHP 5.5 was not built or tested.
 - **8.1.34 OPcache:** `php-8.1.34-opcache.patch` is extracted from PHP's official
   `PHP-8.1-CVE-2026-109618-109619` branch, commit `1d7dec17` (four files under
   `ext/opcache`). Apply it

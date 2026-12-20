@@ -96,6 +96,7 @@ php-cgi -q -d cgi.force_redirect=0 -d max_multipart_body_parts=1 \
 | 5.3.3-50.el6_10 | yes | yes | yes | yes | distro tree after 114 spec patches |
 | 5.4.16 | yes | yes | yes | yes | CLI+CGI |
 | 5.4.45 | yes | yes | yes | yes | CLI+CGI; later built as an Apache module and smoke-tested on live sites |
+| 5.4.45 mod_php (CVE-2026-151113/150630) | yes | yes (Apache 2.4.6 DSO) | not run | not run | Spare-port test: 100 simple + 40 mixed requests, no segfault; production smoke test |
 | 5.5.34 | yes | yes | yes | yes | CLI+CGI |
 | 5.6.40 | yes | yes | yes | yes | CLI+CGI, FPM build, spare-port FPM test |
 | 7.0.5 | yes | yes (CLI) | not run | not run | Proactive 7.0.33 backport; absent-func hunks skipped |

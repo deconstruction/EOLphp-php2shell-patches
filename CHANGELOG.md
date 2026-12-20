@@ -1,5 +1,20 @@
 # Changelog
 
+## 2026-12-20 — PHP 5.4.45 mod_php patch for CVE-2026-151113 / CVE-2026-150630
+
+- Added `php-5.4.45-CVE-2026-151113-150630.patch`, adapted from
+  Anton-Barinov/php2shell-patches `cve-2026-151113-150630-php54-55.patch`.
+- Fixed crashes in the original 5.4/5.5 patch: `php_handler()` read
+  `EG(argument_stack)` through `zend_vm_stack_top()` before the first request
+  initialized the stack, and after `shutdown_executor()` freed it. `vm_stack_top`
+  is now read only when `parent_req` is set (active include/subrequest), and the
+  bailout catch also tolerates a missing stack.
+- Applies to vanilla php-5.4.45 with `patch -p1 -F0`; independent of the core
+  PHP 5.4.45 patch. Built as an Apache 2.4.6 mod_php DSO with the existing
+  production configure options; 100 simple + 40 mixed requests passed on a spare
+  port, followed by a production smoke test (front pages 200, no new segfaults).
+  PHP 5.5 was not built or tested.
+
 ## 2026-10-26 — proactive PHP 7.0.5 backport
 
 - Added `php-7.0.5-CVE-2026-109618-109619.patch`, adapted from the 7.0.33
