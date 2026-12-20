@@ -1,5 +1,34 @@
 # Changelog
 
+## 2026-12-20 — port remaining December 2026 Anton backports
+
+- Added the remaining 98 per-version patch files (99-file set total, including the
+  5.4.45 mod_php patch added earlier) for 10 CVE/GHSA groups across the 11 supported
+  EOL versions (5.4.45, 5.5.34, 5.6.40, 7.0.5, 7.0.33, 7.1.33, 7.2.34, 7.3.33,
+  7.4.33, 8.0.30, 8.1.34):
+  `CVE-2026-126714`, `129496`, `128064`, `129289`, `151070`, `128988`,
+  `151113/150630`, `150691`, `GHSA-8mvj-9vcm-2r68`, `GHSA-588p-2r25-9crr`.
+  File list and SHA-256: [PATCHES-2026-12.md](PATCHES-2026-12.md).
+- Ported from Anton-Barinov/php2shell-patches `1cc1f1c`; all files were verified
+  with `patch -p1 --forward --batch -F0` individually on vanilla tarballs and on
+  core-patched trees, and as a complete stack per version (zero fuzz).
+- Coverage adaptations:
+  - `CVE-2026-151113/150630` on PHP 5.4.45/5.5.34/5.6.40 uses the `parent_req`
+    guard for `zend_vm_stack_top()` and a guarded `zend_catch` (fixes first-request
+    segfault and post-shutdown dangling `EG(argument_stack)` read).
+  - `CVE-2026-129289` ported to 5.4.45/5.5.34 and adapted for 7.0.5;
+    `GHSA-8mvj-9vcm-2r68` ported to 5.4.45/5.5.34 (5.4.45 uses local
+    `ps_files_valid_key()`).
+  - `CVE-2026-151070` omitted for 5.4.45/5.5.34 because those trees have no
+    gb18030 mysqlnd code.
+  - `CVE-2026-150691` adapts to 8.0.30/8.1.34; it stacks with
+    `php-8.1.34-opcache.patch` (apply the existing OPcache patch first).
+  - Context adaptations for exact tarballs were needed for `126714` (8.0/8.1),
+    `129289` (5.6/7.0.5), `128988` (5.4.45/7.1.33/7.2.34/8.1.34), `151113/150630`
+    (7.x), `GHSA-8mvj` (5.5/5.6/7.0.5), and others documented in `PATCHES-2026-12.md`.
+- Runtime builds were not repeated for every branch in this sync; the existing
+  5.4.45 mod_php production smoke test remains recorded below.
+
 ## 2026-12-20 — PHP 5.4.45 mod_php patch for CVE-2026-151113 / CVE-2026-150630
 
 - Added `php-5.4.45-CVE-2026-151113-150630.patch`, adapted from

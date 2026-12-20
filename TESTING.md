@@ -117,6 +117,20 @@ php-cgi -q -d cgi.force_redirect=0 -d max_multipart_body_parts=1 \
 > verified with `patch -p1 --dry-run -F0` on clean vanilla tarballs; those
 > binaries were not rebuilt as part of this sync.
 
+### December 2026 standalone backports
+
+The 99 per-version files listed in [PATCHES-2026-12.md](PATCHES-2026-12.md) (10
+CVE/GHSA groups) were verified with `patch -p1 --forward --batch -F0`:
+
+- individually against each version's clean vanilla tarball: 99/99 zero fuzz;
+- individually on top of `php-<version>-CVE-2026-109618-109619.patch`: 99/99 zero fuzz;
+- as a full stack per version (core patch, then all applicable December patches;
+  for 8.1.34 `php-8.1.34-opcache.patch` before `CVE-2026-150691`): 11/11 versions,
+  zero fuzz.
+
+Runtime builds were not run for every ported branch in this sync; the 5.4.45
+mod_php build (CVE-2026-151113/150630) is recorded in the table above.
+
 ## 6. What is **not** covered by these tests
 
 - No RCE PoC was executed, by design.
